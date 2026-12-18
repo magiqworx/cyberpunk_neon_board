@@ -8,7 +8,7 @@
     "noEmit": true,
     "skipLibCheck": true,
     "isolatedModules": true,
-    "types": []
+    "types": ["@cloudflare/workers-types"]
   },
   "include": ["partykit"]
 }

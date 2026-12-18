@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import * as Y from "yjs";
 import { Awareness } from "y-protocols/awareness";
 import { IndexeddbPersistence } from "y-indexeddb";
-import YPartyKitProvider from "y-partykit/provider";
+import YProvider from "y-partyserver/provider";
 
 export type ConnectionStatus = "local" | "connecting" | "connected" | "disconnected";
 
@@ -27,7 +27,7 @@ export function useYjsRoom(roomId: string): RoomSession | null {
     const doc = new Y.Doc();
     const awareness = new Awareness(doc);
     const localStore = new IndexeddbPersistence(`cyberpunk-neon-board:${roomId}`, doc);
-    let provider: YPartyKitProvider | null = null;
+    let provider: YProvider | null = null;
     let active = true;
 
     setSession({
@@ -38,7 +38,7 @@ export function useYjsRoom(roomId: string): RoomSession | null {
     });
 
     if (PARTYKIT_HOST) {
-      provider = new YPartyKitProvider(PARTYKIT_HOST, roomId, doc, {
+      provider = new YProvider(PARTYKIT_HOST, roomId, doc, {
         connect: true,
         awareness,
       });
