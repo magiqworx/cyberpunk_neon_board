@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cyberpunk-neon-board",
+  "main": "partykit/server.ts",
+  "compatibility_date": "2025-09-01",
+  // Binding named "Main" serves the "main" party, which is the y-partyserver provider default.
+  "durable_objects": {
+    "bindings": [{ "name": "Main", "class_name": "NeonBoardYServer" }],
+  },
+  // SQLite-backed Durable Objects are available on the Workers Free plan.
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["NeonBoardYServer"] }],
+}

@@ -11,8 +11,8 @@ A local-first, real-time multiplayer neon blackboard built with React, TypeScrip
 ## 🛠 Tech Stack
 - **Frontend:** React 18, TypeScript, Vite, Tailwind CSS
 - **2D Canvas:** Konva (`react-konva`)
-- **CRDT & Sync:** Yjs, `y-indexeddb`, `y-partykit`
-- **Real-Time Backend:** PartyKit (WebSockets + snapshot persistence)
+- **CRDT & Sync:** Yjs, `y-indexeddb`, `y-partyserver`
+- **Real-Time Backend:** Cloudflare Workers + Durable Objects (WebSockets, SQLite-backed snapshot persistence) via `partyserver`
 
 ## 🚀 Run Locally
 
@@ -21,28 +21,33 @@ A local-first, real-time multiplayer neon blackboard built with React, TypeScrip
    npm install
    ```
 
-2. **Start the PartyKit WebSocket server (Terminal 1):**
+2. **Start the Cloudflare Worker server (Terminal 1):**
    ```bash
-   npx partykit dev
+   npm run partykit:dev
    ```
 
 3. **Configure environment & start Vite (Terminal 2):**
    ```bash
-   echo "VITE_PARTYKIT_HOST=localhost:1999" > .env.local
+   echo "VITE_PARTYKIT_HOST=localhost:8787" > .env.local
    npm run dev
    ```
    The `.env.local` file is optional. Without it, the app runs in local-only mode and the header shows an amber "Local only" dot. Vite reads env files at startup, so restart `npm run dev` after creating or changing it.
 
 ## 🌐 Deploy
 
-1. **Deploy the PartyKit server:**
+1. **Log in to Cloudflare (once):**
+   ```bash
+   npx wrangler login
+   ```
+
+2. **Deploy the Worker:**
    ```bash
    npm run partykit:deploy
    ```
-   The `name` in `partykit.json` must be unique on your PartyKit account. Change it before the first deploy if it is taken. The command prints the deployed host.
+   The `name` in `wrangler.jsonc` becomes part of the URL. If it is taken on your account, change it and deploy again. The command prints the `*.workers.dev` host.
 
-2. **Point the frontend at the deployed host:** set `VITE_PARTYKIT_HOST` to that host (without `https://`) in your build environment, then build:
+3. **Point the frontend at the deployed host:** set `VITE_PARTYKIT_HOST` to that host (without `https://`) in your build environment, then build:
    ```bash
-   VITE_PARTYKIT_HOST=your-project.your-user.partykit.dev npm run build
+   VITE_PARTYKIT_HOST=cyberpunk-neon-board.your-subdomain.workers.dev npm run build
    ```
    Host the `dist/` folder on any static host.
