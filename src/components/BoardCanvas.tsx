@@ -48,7 +48,7 @@ export function BoardCanvas({
   const draftRef = useRef<number[] | null>(null);
   const pointerDownRef = useRef(false);
 
-  const interactive = tool === "select" || tool === "eraser";
+  const interactive = tool === "select" || tool === "eraser" || tool === "sticky";
   const editing = elements.find((el): el is StickyElement => el.id === editingId && el.type === "sticky");
   const selected = selectedId ? elements.find((el) => el.id === selectedId) : undefined;
 
@@ -110,7 +110,7 @@ export function BoardCanvas({
   const handleElementDown = (el: BoardElement) => {
     if (tool === "eraser") {
       actions.deleteElement(el.id);
-    } else if (tool === "select") {
+    } else if (tool === "select" || tool === "sticky") {
       onSelect(el.id);
     }
   };
@@ -152,7 +152,7 @@ export function BoardCanvas({
                 onDown={() => handleElementDown(el)}
                 onEnter={() => handleElementEnter(el)}
                 onDoubleClick={() => {
-                  if (tool === "select") setEditingId(el.id);
+                  if (tool === "select" || tool === "sticky") setEditingId(el.id);
                 }}
                 onDragEnd={(x, y) => actions.moveElement(el.id, x, y)}
               />
