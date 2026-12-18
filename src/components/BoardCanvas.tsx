@@ -271,6 +271,7 @@ function StickyShape({
       onPointerDown={onDown}
       onPointerEnter={onEnter}
       onDblClick={onDoubleClick}
+      onDblTap={onDoubleClick}
       onDragEnd={(e) => onDragEnd(e.target.x(), e.target.y())}
     >
       <Rect
