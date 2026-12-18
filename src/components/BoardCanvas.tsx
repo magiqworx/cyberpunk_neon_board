@@ -59,7 +59,7 @@ export function BoardCanvas({
     if (points) actions.addStroke(points, color, strokeWidth);
   };
 
-  const handleMouseDown = (e: KonvaEventObject<MouseEvent>) => {
+  const handlePointerDown = (e: KonvaEventObject<PointerEvent>) => {
     pointerDownRef.current = true;
     const stage = e.target.getStage();
     const pos = stage?.getPointerPosition();
@@ -82,7 +82,7 @@ export function BoardCanvas({
     }
   };
 
-  const handleMouseMove = (e: KonvaEventObject<MouseEvent>) => {
+  const handlePointerMove = (e: KonvaEventObject<PointerEvent>) => {
     const pos = e.target.getStage()?.getPointerPosition();
     if (!pos) return;
     onPointerMove(pos.x, pos.y);
@@ -96,12 +96,12 @@ export function BoardCanvas({
     setDraft(draftRef.current);
   };
 
-  const handleMouseUp = () => {
+  const handlePointerUp = () => {
     pointerDownRef.current = false;
     finishStroke();
   };
 
-  const handleMouseLeave = () => {
+  const handlePointerLeave = () => {
     pointerDownRef.current = false;
     onPointerLeave();
     finishStroke();
@@ -121,14 +121,14 @@ export function BoardCanvas({
   };
 
   return (
-    <div className="absolute inset-0">
+    <div className="absolute inset-0 touch-none">
       <Stage
         width={width}
         height={height}
-        onMouseDown={handleMouseDown}
-        onMouseMove={handleMouseMove}
-        onMouseUp={handleMouseUp}
-        onMouseLeave={handleMouseLeave}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerLeave={handlePointerLeave}
       >
         <Layer>
           {elements.map((el) =>
@@ -240,8 +240,8 @@ function StrokeShape({
       listening={interactive}
       draggable={draggable}
       perfectDrawEnabled={false}
-      onMouseDown={onDown}
-      onMouseEnter={onEnter}
+      onPointerDown={onDown}
+      onPointerEnter={onEnter}
       onDragEnd={(e) => onDragEnd(e.target.x(), e.target.y())}
     />
   );
@@ -268,8 +268,8 @@ function StickyShape({
       y={element.y}
       listening={interactive}
       draggable={draggable}
-      onMouseDown={onDown}
-      onMouseEnter={onEnter}
+      onPointerDown={onDown}
+      onPointerEnter={onEnter}
       onDblClick={onDoubleClick}
       onDragEnd={(e) => onDragEnd(e.target.x(), e.target.y())}
     >
